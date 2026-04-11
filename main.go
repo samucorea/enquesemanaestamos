@@ -131,11 +131,13 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	weeks := weeksFromToday(eventDate)
+	futureDate := eventDate.AddDate(0, 0, 9*7)
 
 	response := map[string]interface{}{
-		"event": "Inicio de docencia",
-		"date":  eventDate.Format("2006-01-02"),
-		"weeks": weeks,
+		"event":           "Inicio de docencia",
+		"date":            eventDate.Format("2006-01-02"),
+		"weeks":           weeks,
+		"retirement_date": futureDate.Format("2006-01-02"),
 	}
 
 	w.Header().Set("Content-Type", "application/json")
