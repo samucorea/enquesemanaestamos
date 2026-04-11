@@ -76,9 +76,17 @@ func weeksFromToday(initialDate time.Time) int {
 	return int(diff.Hours() / 24 / 7)
 }
 
+func enableCORS(w http.ResponseWriter) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+}
+
 // --- HTTP handler ---
 func handler(w http.ResponseWriter, r *http.Request) {
-	url := "https://www.intec.edu.do/estudiantes/calendarios/calendario-trimestral" // <-- replace with real URL
+	enableCORS(w)
+
+	url := "https://www.intec.edu.do/estudiantes/calendarios/calendario-trimestral"
 
 	res, err := http.Get(url)
 	if err != nil {
@@ -138,5 +146,8 @@ func main() {
 	http.HandleFunc("/weeks", handler)
 
 	fmt.Println("Server running on :8080")
-	http.ListenAndServe(":8080", nil)
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		panic(err)
+	}
 }
