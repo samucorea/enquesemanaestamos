@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue"
 import axios from "axios"
 import logo from "../assets/logo.png"
+import loadingIcon from "../assets/loading.gif"
 
 const weeks = ref(null)
 const loading = ref(true)
@@ -21,7 +22,10 @@ onMounted(async () => {
 
 <template>
   <div class="container">
-    <div class="text" v-if="loading">Cargando...</div>
+    <div class="container loading-container text" v-if="loading">
+      <img :src="loadingIcon" alt="loading" class="logo" />
+      <div style="text-align: center;">Cargando...</div>
+    </div>
     <div class="text" v-else-if="error">{{ error }}</div>
 
     <div v-else class="content">
@@ -48,6 +52,10 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.loading-container {
+  flex-direction: column;
 }
 
 .content {
