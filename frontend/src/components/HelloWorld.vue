@@ -90,7 +90,7 @@ html, body {
 /* Logo */
 .logo {
   max-width: 80%;
-  max-height: 35dvh; /* ✅ prevents mobile overflow */
+  max-height: 55dvh; /* ✅ prevents mobile overflow */
   object-fit: contain;
 }
 
